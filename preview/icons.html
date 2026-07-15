@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Iconography" subtitle="Editorial + soft alt sets" viewport="700x460" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+.set-label { font-family:var(--mono); font-size:10px; letter-spacing:1.6px; text-transform:uppercase; color:var(--fg-3); margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+.set-label .pip { width:6px; height:6px; background:var(--accent); border-radius:999px; }
+.set-label.alt .pip { background:var(--fg-3); }
+.set-label .meta { color:var(--fg-3); opacity:0.6; font-size:10px; letter-spacing:1.4px; }
+
+.icon-grid { display:grid; grid-template-columns:repeat(8, 1fr); gap:0; border:1px solid var(--line); }
+.icon-grid > div { aspect-ratio:1; border-right:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+.icon-grid > div:nth-child(8n) { border-right:none; }
+
+.set-a svg { stroke:var(--fg-1); stroke-width:1.25; fill:none; stroke-linecap:square; stroke-linejoin:miter; }
+.set-b { background:var(--tf-cream); }
+.set-b svg { stroke:var(--fg-1); stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.set-b > div:hover svg { stroke:var(--accent); transition:stroke .25s ease; }
+</style></head>
+<body><div class="card">
+  <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">Brand · Iconography</span></div>
+
+  <div class="set-label"><span class="pip"></span>Set A · Editorial<span class="meta">— monoline · 1.25 px · square caps</span></div>
+  <div class="icon-grid set-a">
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 20 L12 4 L20 20 Z"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><rect x="4" y="4" width="16" height="16"/><path d="M4 12 H20"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8"/><path d="M4 12 H20 M12 4 V20"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 21 L21 21 M5 21 V8 L12 3 L19 8 V21"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 17 L9 11 L13 15 L21 7"/><path d="M15 7 H21 V13"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="10" r="4"/><path d="M5 21 C 5 16 8 14 12 14 C 16 14 19 16 19 21"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 6 H20 M4 12 H20 M4 18 H20"/></svg></div>
+  </div>
+  <div class="caption">1.25 px · square caps · ink · architectural — для технічних блоків, специфікацій, навігації.</div>
+
+  <div style="height:14px;"></div>
+
+  <div class="set-label alt"><span class="pip"></span>Set B · Soft<span class="meta">— rounded · 1.6 px · 8 px box on cream — «куся» альтернатива</span></div>
+  <div class="icon-grid set-b">
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 19 L12 5 L20 19 Z"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M5 12 H19"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="7.5"/><path d="M5 12 H19 M12 5 V19"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 21 L20 21 M6 21 V9 L12 4 L18 9 V21"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 17 L9 11 L13 15 L21 7"/><path d="M15 7 H21 V13"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="10" r="3.6"/><path d="M5.5 20 C 6 16 8.5 14.5 12 14.5 C 15.5 14.5 18 16 18.5 20"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg></div>
+    <div><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 7 H19 M5 12 H19 M5 17 H14"/></svg></div>
+  </div>
+  <div class="caption">1.6 px · round caps · трохи «привітніший» для маркетингу, B2C, соцмереж — там, де редакційний холод не доречний.</div>
+
+  <div class="caption" style="margin-top:14px; opacity:0.7;">Правило: один сет на артефакт. Ніколи не змішувати в одному екрані — вибір за контекстом.</div>
+</div></body></html>

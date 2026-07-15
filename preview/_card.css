@@ -1,0 +1,22 @@
+@import url("../colors_and_type.css");
+html, body { background: var(--bg); margin: 0; padding: 0; }
+.card {
+  width: 700px;
+  padding: 28px 32px;
+  background: var(--bg);
+  color: var(--fg-1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+.card.cream { background: var(--bg-2); }
+.card.ink { background: var(--bg-inverted); color: var(--fg-on-dark); }
+.row { display: flex; align-items: stretch; gap: 0; }
+.swatch { flex: 1; padding: 22px 14px; border-right: 1px solid var(--line); }
+.swatch:last-child { border-right: none; }
+.swatch .name { font-family: var(--mono); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.85; }
+.swatch .hex { font-family: var(--mono); font-size: 11px; letter-spacing: 1.4px; opacity: 0.55; margin-top: 4px; }
+.frame { border: 1px solid var(--line); }
+.eyebrow-row { display: flex; align-items: center; gap: 14px; }
+.dot { width: 6px; height: 6px; background: var(--accent); border-radius: 999px; display: inline-block; }

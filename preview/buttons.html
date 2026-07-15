@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Buttons" subtitle="Primary, ghost, link" viewport="700x180" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+.btn { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 22px; font-family:var(--sans); font-weight:500; font-size:13px; letter-spacing:0.4px; border:1px solid var(--tf-ink); border-radius:0; cursor:pointer; transition:all .25s ease; text-decoration:none; }
+.btn.primary { background:var(--tf-ink); color:var(--bg); }
+.btn.primary:hover { background:var(--tf-accent); border-color:var(--tf-accent); }
+.btn.ghost { background:transparent; color:var(--tf-ink); }
+.btn.ghost:hover { background:var(--tf-ink); color:var(--bg); }
+.btn.link { border:none; padding:0; height:auto; color:var(--tf-ink); text-decoration:underline; text-decoration-color:var(--tf-accent); text-underline-offset:5px; }
+.btn.link:hover { color:var(--tf-accent); }
+.arrow { font-family:var(--mono); }
+</style></head>
+<body><div class="card">
+  <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">Components · Buttons</span></div>
+  <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+    <a class="btn primary">Замовити каталог <span class="arrow">→</span></a>
+    <a class="btn ghost">Дізнатись більше</a>
+    <a class="btn link">Переглянути матеріали <span class="arrow">→</span></a>
+  </div>
+  <div class="caption">44 px height · sharp corners · 1 px border · accent on hover</div>
+</div></body></html>

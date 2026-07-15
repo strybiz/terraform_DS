@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Form inputs" subtitle="Inputs + custom editorial dropdown" viewport="700x380" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+.field { display:flex; flex-direction:column; gap:8px; position:relative; }
+.label { font-family:var(--mono); font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--fg-3); }
+.input { height:44px; padding:0 14px; background:var(--bg); border:1px solid var(--tf-line-strong); border-radius:2px; font-family:var(--sans); font-size:14px; font-weight:300; color:var(--fg-1); outline:none; transition:border-color .25s ease; }
+.input:focus { border-color:var(--tf-accent); }
+.input::placeholder { color:var(--fg-3); }
+.dd-trigger {
+  height:44px; padding:0 14px; background:var(--bg);
+  border:1px solid var(--tf-line-strong); border-radius:2px;
+  font-family:var(--sans); font-size:14px; font-weight:300; color:var(--fg-1);
+  display:flex; align-items:center; justify-content:space-between;
+  cursor:pointer; user-select:none; transition:border-color .25s ease;
+}
+.dd-trigger:hover, .dd.open .dd-trigger { border-color:var(--tf-accent); }
+.dd-chev {
+  font-family:var(--mono); font-size:11px; letter-spacing:1px;
+  color:var(--fg-3); transition:transform .25s ease, color .25s ease;
+}
+.dd.open .dd-chev { transform:rotate(180deg); color:var(--tf-accent); }
+.dd-menu {
+  position:absolute; top:calc(100% + -1px); left:0; right:0;
+  background:var(--bg); border:1px solid var(--tf-accent);
+  border-top-color:var(--tf-line-strong);
+  box-shadow:var(--tf-shadow-md);
+  max-height:0; overflow:hidden;
+  transition:max-height .25s ease;
+  z-index:20;
+}
+.dd.open .dd-menu { max-height:280px; overflow-y:auto; }
+.dd-item {
+  padding:11px 14px;
+  font-family:var(--sans); font-size:14px; font-weight:300;
+  color:var(--fg-2); cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--tf-line);
+  transition:color .15s ease, background .15s ease;
+}
+.dd-item:last-child { border-bottom:none; }
+.dd-item:hover { color:var(--fg-1); background:var(--tf-cream); }
+.dd-item.selected { color:var(--fg-1); }
+.dd-item.selected::before {
+  content:"◆"; color:var(--tf-accent); margin-right:10px;
+  font-family:var(--mono); font-size:9px;
+}
+.dd-item .meta {
+  font-family:var(--mono); font-size:11px; letter-spacing:1.2px;
+  color:var(--fg-3); text-transform:uppercase;
+}
+</style></head>
+<body><div class="card">
+  <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">Components · Inputs</span></div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div class="field">
+      <div class="label">Ім’я</div>
+      <input class="input" placeholder="Олександр" />
+    </div>
+    <div class="field">
+      <div class="label">Місто</div>
+      <div class="dd" id="dd">
+        <div class="dd-trigger" id="ddTrigger">
+          <span id="ddValue">Київ</span>
+          <span class="dd-chev">▾</span>
+        </div>
+        <div class="dd-menu" id="ddMenu">
+          <div class="dd-item selected" data-meta="HQ">Хмельницький<span class="meta">HQ</span></div>
+          <div class="dd-item" data-meta="01">Київ<span class="meta">01</span></div>
+          <div class="dd-item" data-meta="02">Львів<span class="meta">02</span></div>
+          <div class="dd-item" data-meta="03">Одеса<span class="meta">03</span></div>
+          <div class="dd-item" data-meta="04">Харків<span class="meta">04</span></div>
+          <div class="dd-item" data-meta="05">Дніпро<span class="meta">05</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var dd = document.getElementById('dd');
+  var trigger = document.getElementById('ddTrigger');
+  var value = document.getElementById('ddValue');
+  var items = dd.querySelectorAll('.dd-item');
+  trigger.addEventListener('click', function(e) {
+    e.stopPropagation();
+    dd.classList.toggle('open');
+  });
+  items.forEach(function(it) {
+    it.addEventListener('click', function() {
+      items.forEach(function(x) { x.classList.remove('selected'); });
+      it.classList.add('selected');
+      value.textContent = it.firstChild.textContent.trim();
+      dd.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', function() { dd.classList.remove('open'); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Terraform · colors_and_type.css
+   Semantic + base tokens. Wraps tokens.css with semantic aliases
+   (fg1, fg2, h1, p, etc.) for rapid use in artefacts.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url("./tokens.css");
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("./fonts/Fraunces-VariableFont_SOFT_WONK_opsz_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./fonts/Fraunces-Italic-VariableFont_SOFT_WONK_opsz_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("./fonts/InterTight-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("./fonts/InterTight-Italic-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Italic-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ── Semantic colour ─────────────────────────────────── */
+  --bg:           var(--tf-paper);
+  --bg-2:         var(--tf-cream);
+  --bg-3:         var(--tf-deep);
+  --bg-wash:      var(--tf-blush);
+  --bg-inverted:  var(--tf-ink);
+
+  --fg-1:         var(--tf-ink);
+  --fg-2:         var(--tf-ink-soft);
+  --fg-3:         var(--tf-ink-mute);
+  --fg-on-dark:   var(--tf-paper);
+
+  --accent:       var(--tf-accent);
+  --accent-soft:  var(--tf-accent-light);
+
+  --line:         var(--tf-line);
+  --line-strong:  var(--tf-line-strong);
+  --line-dark:    var(--tf-line-on-dark);
+
+  /* ── Semantic type families ──────────────────────────── */
+  --serif-display: var(--tf-display);
+  --sans:          var(--tf-sans);
+  --mono:          var(--tf-mono);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Type primitives (apply directly via class or by tagname)
+   ═══════════════════════════════════════════════════════════════════ */
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--fg-2);
+  font-size: var(--tf-text-base);
+  line-height: 1.55;
+  background: var(--bg);
+}
+
+h1, .h1 {
+  font-family: var(--serif-display);
+  font-weight: 300;
+  font-size: clamp(56px, 8vw, var(--tf-text-4xl));
+  letter-spacing: var(--tf-track-tight);
+  line-height: 0.95;
+  color: var(--fg-1);
+  margin: 0 0 var(--tf-space-5);
+}
+h1 em, .h1 em, .display-it {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+h2, .h2 {
+  font-family: var(--serif-display);
+  font-weight: 300;
+  font-size: clamp(36px, 5vw, var(--tf-text-2xl));
+  letter-spacing: var(--tf-track-snug);
+  line-height: 1.05;
+  color: var(--fg-1);
+  margin: 0 0 var(--tf-space-4);
+}
+
+h3, .h3 {
+  font-family: var(--serif-display);
+  font-weight: 300;
+  font-size: var(--tf-text-xl);
+  letter-spacing: var(--tf-track-snug);
+  line-height: 1.15;
+  color: var(--fg-1);
+  margin: 0 0 var(--tf-space-3);
+}
+
+h4, .h4 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: var(--tf-text-lg);
+  line-height: 1.2;
+  color: var(--fg-1);
+  margin: 0 0 var(--tf-space-3);
+}
+
+.lead {
+  font-size: var(--tf-text-md);
+  font-weight: 300;
+  color: var(--fg-2);
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+p {
+  font-size: var(--tf-text-base);
+  font-weight: 300;
+  color: var(--fg-2);
+  line-height: 1.65;
+  max-width: 64ch;
+  margin: 0 0 var(--tf-space-4);
+}
+
+.eyebrow,
+.mono-label {
+  font-family: var(--mono);
+  font-size: var(--tf-text-xs);
+  letter-spacing: var(--tf-track-mono);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.eyebrow     { color: var(--fg-3); }
+.mono-label  { color: var(--accent); }
+
+.caption {
+  font-family: var(--mono);
+  font-size: var(--tf-text-sm);
+  color: var(--fg-3);
+  letter-spacing: 0.5px;
+}
+
+code, .code {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  color: var(--fg-1);
+  background: var(--bg-2);
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+}
+
+a {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color var(--tf-dur-base) var(--tf-ease);
+}
+a:hover { color: var(--accent); }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: var(--tf-space-7) 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}

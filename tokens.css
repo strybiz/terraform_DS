@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Terraform Design System — Tokens
+   v1.0 · Editorial / Architectural / Paper-warm
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── COLOR · Surfaces ─────────────────────────────────── */
+  --tf-paper:        #fbf8f1;
+  --tf-cream:        #f1ebde;
+  --tf-deep:         #e9e1cf;
+  --tf-blush:        #efe2d5;
+
+  /* ── COLOR · Ink ──────────────────────────────────────── */
+  --tf-ink:          #1f1b15;
+  --tf-ink-soft:     #463c30;
+  --tf-ink-mute:     #928776;
+
+  /* ── COLOR · Accent ───────────────────────────────────── */
+  --tf-accent:       #c67a52;
+  --tf-accent-light: #e6b99a;
+
+  /* ── COLOR · Lines ────────────────────────────────────── */
+  --tf-line:         rgba(31, 27, 21, 0.12);
+  --tf-line-strong:  rgba(31, 27, 21, 0.25);
+  --tf-line-on-dark: rgba(251, 248, 241, 0.15);
+
+  /* ── TYPE · Families ──────────────────────────────────── */
+  --tf-display: "Fraunces", Georgia, serif;        /* @kind font */
+  --tf-sans:    "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif; /* @kind font */
+  --tf-mono:    "JetBrains Mono", ui-monospace, monospace; /* @kind font */
+
+  /* ── TYPE · Scale ─────────────────────────────────────── */
+  --tf-text-xs:   11px;
+  --tf-text-sm:   13px;
+  --tf-text-base: 16px;
+  --tf-text-md:   18px;
+  --tf-text-lg:   22px;
+  --tf-text-xl:   28px;
+  --tf-text-2xl:  44px;
+  --tf-text-3xl:  64px;
+  --tf-text-4xl:  96px;
+  --tf-text-5xl:  140px;
+
+  /* ── TYPE · Weights ───────────────────────────────────── */
+  --tf-weight-light:    300;
+  --tf-weight-regular:  400;
+  --tf-weight-medium:   500;
+
+  /* ── TYPE · Tracking ──────────────────────────────────── */
+  --tf-track-tight:    -2px;
+  --tf-track-snug:     -0.6px;
+  --tf-track-normal:   0;         /* @kind spacing */
+  --tf-track-loose:    1.5px;
+  --tf-track-mono:     2px;
+
+  /* ── SPACE ────────────────────────────────────────────── */
+  --tf-space-1:   4px;
+  --tf-space-2:   8px;
+  --tf-space-3:   16px;
+  --tf-space-4:   24px;
+  --tf-space-5:   32px;
+  --tf-space-6:   48px;
+  --tf-space-7:   64px;
+  --tf-space-8:   96px;
+  --tf-space-9:   140px;
+
+  /* ── RADIUS ──────────────────────────────────────────── */
+  --tf-radius-none: 0;
+  --tf-radius-sm:   2px;
+  --tf-radius-pill: 999px;
+
+  /* ── SHADOW ──────────────────────────────────────────── */
+  --tf-shadow-sm: 0 1px 2px rgba(31, 27, 21, 0.06);
+  --tf-shadow-md: 0 4px 20px rgba(31, 27, 21, 0.08);
+  --tf-shadow-lg: 0 8px 40px rgba(31, 27, 21, 0.12);
+
+  /* ── MOTION ──────────────────────────────────────────── */
+  --tf-ease:       cubic-bezier(0.4, 0, 0.2, 1);  /* @kind other */
+  --tf-ease-out:   cubic-bezier(0, 0, 0.2, 1);    /* @kind other */
+  --tf-dur-fast:   150ms;  /* @kind other */
+  --tf-dur-base:   250ms;  /* @kind other */
+  --tf-dur-slow:   500ms;  /* @kind other */
+
+  /* ── LAYOUT ──────────────────────────────────────────── */
+  --tf-max-content: 1300px;
+  --tf-max-prose:   720px;
+  --tf-page-pad:    48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--tf-paper);
+  color: var(--tf-ink);
+  font-family: var(--tf-sans);
+  font-size: var(--tf-text-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tf-display    { font-family: var(--tf-display); font-weight: var(--tf-weight-light); letter-spacing: var(--tf-track-tight); line-height: 0.95; }
+.tf-display-it { font-family: var(--tf-display); font-style: italic; font-weight: var(--tf-weight-regular); }
+.tf-mono-label { font-family: var(--tf-mono); font-size: var(--tf-text-xs); letter-spacing: var(--tf-track-mono); text-transform: uppercase; color: var(--tf-accent); }
+.tf-eyebrow    { font-family: var(--tf-mono); font-size: var(--tf-text-xs); letter-spacing: 2.5px; text-transform: uppercase; color: var(--tf-ink-mute); }
+
+.tf-section    { padding: var(--tf-space-9) var(--tf-page-pad); }
+.tf-container  { max-width: var(--tf-max-content); margin: 0 auto; }

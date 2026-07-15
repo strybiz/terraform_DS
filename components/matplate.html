@@ -1,0 +1,41 @@
+<!-- @dsCard group="Components" viewport="700x260" name="MatPlate" subtitle="Material swatch — 11 tones, mono caption" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="../_ds_bundle.js"></script>
+<style>
+  html, body { margin: 0; background: var(--tf-paper); }
+  .wrap { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow-row { display: flex; align-items: center; gap: 14px; }
+  .dot { width: 6px; height: 6px; background: var(--tf-accent); border-radius: 999px; }
+  .eyebrow { font-family: var(--tf-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--tf-ink-mute); }
+  .caption { font-family: var(--tf-mono); font-size: 13px; color: var(--tf-ink-mute); letter-spacing: 0.5px; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1px solid var(--tf-line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">Components · MatPlate</span></div>
+  <div id="root" class="grid"></div>
+  <div class="caption">11 tones · stone · marble · wood · concrete · slate · clay · sand · warm · cream · ink · rust</div>
+</div>
+<script>
+  const { MatPlate } = window.TerraformDesignSystem_019dcd;
+  const tones = ["stone", "marble", "wood", "concrete", "clay", "ink"];
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    React.createElement(React.Fragment, null,
+      tones.map((t) =>
+        React.createElement(MatPlate, {
+          key: t, tone: t, label: t.toUpperCase(),
+          style: { height: 90 },
+        })
+      )
+    )
+  );
+</script>
+</body>
+</html>

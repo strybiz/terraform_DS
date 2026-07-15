@@ -1,0 +1,224 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components.jsx",
+              "components/**",
+              "ui_kits/website/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Fraunces|Inter Tight|JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: Fraunces, Inter Tight, JetBrains Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MatPlate'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|label|caption|style|children|key|ref|className|style|children)$/]",
+        "message": "<MatPlate> doesn't accept that prop. Declared props: tone, label, caption, style, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MatPlate'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:stone|marble|wood|concrete|slate|clay|sand|warm|cream|ink|rust)$/]",
+        "message": "<MatPlate> tone must be one of 'stone' | 'marble' | 'wood' | 'concrete' | 'slate' | 'clay' | 'sand' | 'warm' | 'cream' | 'ink' | 'rust'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "MatPlate": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-soft",
+      "--bg",
+      "--bg-2",
+      "--bg-3",
+      "--bg-inverted",
+      "--bg-wash",
+      "--fg-1",
+      "--fg-2",
+      "--fg-3",
+      "--fg-on-dark",
+      "--line",
+      "--line-dark",
+      "--line-strong",
+      "--mono",
+      "--sans",
+      "--serif-display",
+      "--tf-accent",
+      "--tf-accent-light",
+      "--tf-blush",
+      "--tf-cream",
+      "--tf-deep",
+      "--tf-display",
+      "--tf-dur-base",
+      "--tf-dur-fast",
+      "--tf-dur-slow",
+      "--tf-ease",
+      "--tf-ease-out",
+      "--tf-ink",
+      "--tf-ink-mute",
+      "--tf-ink-soft",
+      "--tf-line",
+      "--tf-line-on-dark",
+      "--tf-line-strong",
+      "--tf-max-content",
+      "--tf-max-prose",
+      "--tf-mono",
+      "--tf-page-pad",
+      "--tf-paper",
+      "--tf-radius-none",
+      "--tf-radius-pill",
+      "--tf-radius-sm",
+      "--tf-sans",
+      "--tf-shadow-lg",
+      "--tf-shadow-md",
+      "--tf-shadow-sm",
+      "--tf-space-1",
+      "--tf-space-2",
+      "--tf-space-3",
+      "--tf-space-4",
+      "--tf-space-5",
+      "--tf-space-6",
+      "--tf-space-7",
+      "--tf-space-8",
+      "--tf-space-9",
+      "--tf-text-2xl",
+      "--tf-text-3xl",
+      "--tf-text-4xl",
+      "--tf-text-5xl",
+      "--tf-text-base",
+      "--tf-text-lg",
+      "--tf-text-md",
+      "--tf-text-sm",
+      "--tf-text-xl",
+      "--tf-text-xs",
+      "--tf-track-loose",
+      "--tf-track-mono",
+      "--tf-track-normal",
+      "--tf-track-snug",
+      "--tf-track-tight",
+      "--tf-weight-light",
+      "--tf-weight-medium",
+      "--tf-weight-regular"
+    ],
+    "tokenKinds": {
+      "--tf-paper": "color",
+      "--tf-cream": "color",
+      "--tf-deep": "color",
+      "--tf-blush": "color",
+      "--tf-ink": "color",
+      "--tf-ink-soft": "color",
+      "--tf-ink-mute": "color",
+      "--tf-accent": "color",
+      "--tf-accent-light": "color",
+      "--tf-line": "color",
+      "--tf-line-strong": "color",
+      "--tf-line-on-dark": "color",
+      "--tf-display": "font",
+      "--tf-sans": "font",
+      "--tf-mono": "font",
+      "--tf-text-xs": "font",
+      "--tf-text-sm": "font",
+      "--tf-text-base": "font",
+      "--tf-text-md": "font",
+      "--tf-text-lg": "font",
+      "--tf-text-xl": "font",
+      "--tf-text-2xl": "font",
+      "--tf-text-3xl": "font",
+      "--tf-text-4xl": "font",
+      "--tf-text-5xl": "font",
+      "--tf-weight-light": "font",
+      "--tf-weight-regular": "font",
+      "--tf-weight-medium": "font",
+      "--tf-track-tight": "spacing",
+      "--tf-track-snug": "spacing",
+      "--tf-track-normal": "spacing",
+      "--tf-track-loose": "spacing",
+      "--tf-track-mono": "spacing",
+      "--tf-space-1": "spacing",
+      "--tf-space-2": "spacing",
+      "--tf-space-3": "spacing",
+      "--tf-space-4": "spacing",
+      "--tf-space-5": "spacing",
+      "--tf-space-6": "spacing",
+      "--tf-space-7": "spacing",
+      "--tf-space-8": "spacing",
+      "--tf-space-9": "spacing",
+      "--tf-radius-none": "radius",
+      "--tf-radius-sm": "radius",
+      "--tf-radius-pill": "radius",
+      "--tf-shadow-sm": "shadow",
+      "--tf-shadow-md": "shadow",
+      "--tf-shadow-lg": "shadow",
+      "--tf-ease": "other",
+      "--tf-ease-out": "other",
+      "--tf-dur-fast": "other",
+      "--tf-dur-base": "other",
+      "--tf-dur-slow": "other",
+      "--tf-max-content": "spacing",
+      "--tf-max-prose": "spacing",
+      "--tf-page-pad": "spacing",
+      "--bg": "color",
+      "--bg-2": "color",
+      "--bg-3": "color",
+      "--bg-wash": "color",
+      "--bg-inverted": "color",
+      "--fg-1": "color",
+      "--fg-2": "color",
+      "--fg-3": "color",
+      "--fg-on-dark": "color",
+      "--accent": "color",
+      "--accent-soft": "color",
+      "--line": "color",
+      "--line-strong": "color",
+      "--line-dark": "color",
+      "--serif-display": "color",
+      "--sans": "color",
+      "--mono": "color"
+    },
+    "fontFamilies": [
+      "Fraunces",
+      "Inter Tight",
+      "JetBrains Mono"
+    ]
+  }
+}
